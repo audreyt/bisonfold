@@ -1,0 +1,16 @@
+kernel|kernel_proof|questions_are_alone|See{row, len, row, far, band} <> questions|See{row, len, 0n, far, band} <> questions
+kernel|kernel_proof|the_whole_pass_sees_its_window|questions(lens, 0n, Nat.min(prefix, reach), 1n+reach)|questions(lens, 0n, Nat.min(prefix, Nat.sub(reach, 1n)), 1n+reach)
+kernel|kernel_proof|new_is_state_then_remembered_in_sliding_layers|questions(lens, prefix, Nat.min(prefix, reach), 1n+reach)|questions(lens, prefix, Nat.min(prefix, reach), reach)
+kernel|kernel_proof|pieces_have_the_window|Nat.add(row, 1n+Nat.min(spare, rest)), spare, reach)|Nat.add(row, 2n+Nat.min(spare, rest)), spare, reach)
+kernel|kernel_proof|pieces_reach_back_over_the_window|Nat.sub(row, reach), 0n, 1n+reach}|Nat.sub(1n+row, reach), 0n, 1n+reach}
+kernel|kernel_proof|readings_are_the_last_tokens|Nat.sub(Nat.add(row, len), 1n) <> reads|Nat.sub(Nat.add(row, len), 2n) <> reads
+kernel|kernel_proof|memory_stays_within_budget|keep_if(Nat.is_le(size, budget),|keep_if(True{},
+kernel|kernel_proof|too_long_is_refused|Nat.is_lt(most, Nat.add(prefix, total(lens)))|Nat.is_lt(most, prefix)
+json|json_proof|what_is_written_is_read|result(step(run(text, At{Want{}, Nil{}, JNull{}}), 32))|result(step(run(text, At{Want{}, Nil{}, JNull{}}), 44))
+wire|wire_proof|body_keeps_all_bytes|in_body(more, n, b <> read)|in_body(more, n, 0 <> read)
+session|session_proof|turns_are_read_back|row <> rows <> place <> turns_row|place <> rows <> row <> turns_row
+prompt|prompt_proof|strip_header|state_text(state) ++|"" ++
+protocol|protocol_proof|noul_reports_yes|decimal(places, K.at(ps, 0n))|decimal(places, K.at(ps, 1n))
+softmax|pproof_softmax|logit_bits_round_trip|number(x) <> numbers(rest)|number(0) <> numbers(rest)
+backend|backend_proof|recover|(a + 256 * (b + 256 * (c + 256 * d)) : U32)|(a + 256 * (c + 256 * (b + 256 * d)) : U32)
+images|images_proof|distinct_images_do_not_share|id <> tokens|0 <> tokens

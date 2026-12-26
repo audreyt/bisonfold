@@ -1,0 +1,11 @@
+[package]
+name = "words"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"] }
+
+[profile.release]
+lto = "thin"
+panic = "abort"
